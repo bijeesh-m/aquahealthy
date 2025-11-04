@@ -1,0 +1,743 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AquaHealthy Flow, Life in Every Drop{% endblock %}
+{% block description %}Discover AquaHealthy's commitment to water purity and healthy living. Learn about our mission, values, and expert team.{% endblock %}
+{% block keywords %}About AquaHealthy, Water Solutions, Company History{% endblock %}
+{% load static %}
+
+{% block hero_image %}{% static 'images/banner img.jpg' %}{% endblock %}
+{% block hero_title %}
+    <h1>Pioneers in Water Wellness</h1>
+{% endblock hero_title %}
+{% block hero_description %}
+    <p>15+ Years of Delivering Pure Water Solutions</p>
+{% endblock hero_description %}
+{% block hero_button %}
+    <a href="tel:+919947486619" class="btn-cta common">Get Free Consultation</a>
+{% endblock hero_button %}
+
+{% block content %}
+<!-- Company Overview -->
+<section class="company-overview">
+    <div class="container">
+        <div class="overview-content">
+            <div class="section-header">
+                <h2 class="section-title">{{ company_overview.title }}</h2>
+                <p class="section-subtitle">{{ company_overview.highlight }}</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-content">
+                    <div class="description">
+                        <p>{{ company_overview.description }}</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <span class="stat-number">{{ company_overview.years_experience }}+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i> <!-- or fa-calendar -->
+                            </div>                            
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <span class="stat-number">{{ company_overview.systems_installed }}+</span>
+                                <span class="stat-label">Systems Installed</span>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-cog"></i> <!-- or fa-gear -->
+                            </div>                            
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-content">
+                                <span class="stat-number">{{ company_overview.customer_satisfaction }}%</span>
+                                <span class="stat-label">Customer Satisfaction</span>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>                            
+                        </div>
+                    </div>
+
+                    <div class="mission-vision">
+                        <div class="mv-card mission">
+                            <h3 class="mv-title">
+                                <i class="fas fa-bullseye"></i>
+                                Mission
+                            </h3>                            
+                            <p>{{ company_overview.mission }}</p>
+                        </div>
+                        <div class="mv-card vision">
+                            <h3 class="mv-title">
+                                <i class="fas fa-binoculars"></i>
+                                Vision
+                            </h3>                            
+                            <p>{{ company_overview.vision }}</p>
+                        </div>
+                        <div class="mv-card goal">
+                            <h3 class="mv-title">
+                                <i class="fas fa-trophy"></i>
+                                Goal
+                            </h3>                            
+                            <p>{{ company_overview.goal }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h1>Your Water, Your Solution!</h1>
+            <p>Get a personalized water treatment plan tailored to your home or business needs.</p>
+            <a href="{% url 'contact' %}" class="btn-cta common">Request a Consultation</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Specifications Section -->
+<section class="specifications" id="specifications">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose AquaHealthy?</h2>
+            <p class="section-subtitle">Innovative Solutions for Pure Water Excellence</p>
+        </div>
+        
+        <div class="specs-grid">
+            {% for spec in specifications %}
+                <article class="spec-card">
+                    <div class="card-inner">
+                        <div class="spec-icon">                        
+                             <i class="icon-main">
+                                <i class="fas {{ spec.icon }}"></i>
+                            </i>
+                        </div>                   
+                        <h3 class="spec-title">{{ spec.title }}</h3>
+                        <p class="spec-description">{{ spec.description }}</p>
+                    </div>
+                    <div class="hover-effect"></div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section">
+    <div class="container">
+        <h2 class="section-title">Leadership Team</h2>
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="team-member animate">
+                <div class="member-image">
+                    <img src="{{ member.image.url }}" alt="{{ member.name }}" class="group-photo-style">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/15jC5ZvA2i/" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.youtube.com/@AQUAHEALTHY" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/aqua_healthy?igsh=bnRyZGZwbXl6MG9s"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/106043606/admin/dashboard/"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h3>{{ member.name }}</h3>
+                    <p class="position">{{ member.position }}</p>                                        
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary: #1e3c72;
+        --secondary: #2a5298;
+        --accent: #ffc107;
+        --light: #f8f9fa;
+    }
+
+    body {
+        color: #233269;
+        overflow-x: hidden; /* Prevent horizontal scrolling */
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px; /* Add left and right padding */
+        box-sizing: border-box; /* Ensure padding is included in the width */
+    }
+
+    /* Company Overview Section */
+    .company-overview {
+        padding: 120px 0;
+        background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .section-title {
+        font-size: 2.75rem;
+        font-weight: 700;
+        color: #1a237e;
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: #1a237e;
+        border-radius: 2px;
+    }
+
+    .section-subtitle {
+        font-size: 1.25rem;
+        color: #4a5568;
+        line-height: 1.6;
+        margin-bottom: 40px;
+    }
+
+    .about-grid {
+        display: grid;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .description {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #4a5568;
+        margin-bottom: 40px;
+        text-align: center;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-number {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a237e;
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        color: #718096;
+        font-weight: 500;
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        margin-left: 20px;
+        opacity: 0.8;
+    }
+
+    .mission-vision {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .mv-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        border-left: 4px solid #1a237e;        
+    }
+
+    .mv-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(74,144,226,0.03) 0%, rgba(26,35,126,0.03) 100%);
+    }
+
+    .mv-title {
+        font-size: 1.5rem;
+        color: #1a237e;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .mv-title .icon {
+        font-size: 1.8rem;
+    }
+
+    .mv-card p {
+        color: #4a5568;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .company-overview {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.25rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+        }
+        
+        .mission-vision {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .stat-card {
+            flex-direction: column;
+            text-align: center;
+            padding: 25px;
+        }
+        
+        .stat-icon {
+            margin: 15px 0 0 0;
+        }
+    }
+
+    /* Specifications Section */
+    .specifications {
+        padding: 120px 0;
+        background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title {
+        font-size: 2.75rem;
+        font-weight: 700;
+        color: #1a237e;
+        margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+        font-size: 1.25rem;
+        color: #4a5568;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .spec-card {
+        position: relative;
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        overflow: hidden;
+        border: 1px solid rgba(26, 35, 126, 0.1);
+    }
+
+    .spec-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(26, 35, 126, 0.1);
+    }
+
+    .card-inner {
+        position: relative;
+        z-index: 2;
+    }
+
+    .spec-icon {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 30px;
+    }
+
+    .icon-shape {
+        color: rgba(74, 144, 226, 0.1);
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .icon-main {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2.5rem;
+        color: #1a237e;
+    }
+
+    .spec-title {
+        font-size: 1.5rem;
+        color: #1a237e;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .spec-description {
+        font-size: 1.05rem;
+        color: #4a5568;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .hover-effect {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(74,144,226,0.1) 0%, rgba(74,144,226,0) 70%);
+        transform: translate(0, 0);
+        transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 1;
+    }
+
+    .spec-card:hover .hover-effect {
+        transform: translate(50%, 50%);
+    }
+
+    @media (max-width: 768px) {
+        .specifications {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.25rem;
+        }
+        
+        .specs-grid {
+            grid-template-columns: 1fr;
+            max-width: 500px;
+        }
+        
+        .spec-card {
+            padding: 30px 25px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .section-title {
+            font-size: 2rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .spec-icon {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 20px;
+        }
+        
+        .icon-main {
+            font-size: 2rem;
+        }
+    }   
+
+    /* Team Section Styling */
+    .team-section {
+        padding: 5rem 0;
+        background: #f9fafb;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #2d3748;
+        margin-bottom: 3rem;
+        font-weight: 600;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        padding: 0 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .team-member {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .team-member:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .member-image {
+        position: relative;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .member-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .team-member:hover .member-image img {
+        transform: scale(1.05);
+    }
+
+    .social-links {
+        position: absolute;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.75rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .team-member:hover .social-links {
+        opacity: 1;
+    }
+
+    .social-links a {
+        background: rgba(255, 255, 255, 0.9);
+        color: #4a5568;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+        background: #4299e1;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .member-info {
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .member-info h3 {
+        font-size: 1.5rem;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .position {
+        color: #4299e1;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 500;
+    }
+
+    .member-bio {
+        color: #4a5568;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .contact-btn {
+        background: #4299e1;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .contact-btn:hover {
+        background: #3182ce;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .team-grid {
+            grid-template-columns: 1fr;            
+        }        
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+    
+    /* Animation for Entrance */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px); /* Start below */
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0); /* End at normal position */
+        }
+    }
+    
+    .team-member.animate {
+        animation: fadeInUp 0.6s ease forwards; /* Fade in and slide up */
+        opacity: 0; /* Start invisible */
+    }
+    
+    /* Staggered Animation Delays */
+    .team-member.animate:nth-child(1) { animation-delay: 0.1s; }
+    .team-member.animate:nth-child(2) { animation-delay: 0.2s; }
+    .team-member.animate:nth-child(3) { animation-delay: 0.3s; }
+    .team-member.animate:nth-child(4) { animation-delay: 0.4s; }
+    /* Add more delays if you have more team members */
+    
+
+    @media (max-width: 768px) {
+        .hero-content {
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .milestones {
+            flex-direction: column;
+        }
+
+        .team-member {
+            width: 100%;
+            margin-left: 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container {
+            padding: 0 15px;
+        }
+
+        .btn-cta {
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+
+        .hero-image {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+
+        .spec-card {
+            padding: 20px;
+        }
+
+    }
+
+    @media (max-width: 400px) {
+        h1 {
+            font-size: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+        }
+
+        .number {
+            font-size: 1.8rem;
+        }
+    }
+</style>
+
+{% endblock %}

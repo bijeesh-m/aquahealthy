@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AquaHealthy{% endblock %}
+{% block description %}Contact AquaHealthy for any inquiries or support. We are here to help you maintain a clean and healthy home.{% endblock %}
+{% block keywords %}AquaHealthy, Contact Us, Support, Inquiry{% endblock %}
+{% load static %}
+
+{% block hero_image %}{% static 'images/banner img.jpg' %}{% endblock %}
+{% block hero_title %}
+    <h1>Premium Water Solutions</h1>
+{% endblock hero_title %}
+{% block hero_description %}
+    <p>Ensuring your family's health through advanced water treatment systems</p>
+{% endblock hero_description %}
+{% block hero_button %}
+    <a href="tel:+919947486619" class="btn-cta common">Get Free Consultation</a>
+{% endblock hero_button %}
+
+{% block content %}
+
+
+<!-- Services Grid -->
+<section class="services-section">
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card {% if service.is_popular %}popular{% endif %}">
+                {% if service.is_popular %}
+                <div class="service-badge">Most Popular</div>
+                {% endif %}
+                <div class="service-icon">
+                    <i class="fas {{ service.icon }}"></i>
+                </div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+                <ul class="service-features">
+                    {% for feature in service.get_features_list %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h1>Ready for Pure Water?</h1>
+            <p>Schedule your free water quality assessment today</p>
+            <a href="{% url 'contact' %}" class="btn-cta common">Get Started</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-choose bg-light">
+    <div class="container">
+        <h2 class="section-title">Why AquaHealthy?</h2>
+        <div class="advantages-grid">
+            {% for specification in specifications %}
+            <div class="advantage-card">
+                <i class="fas {{ specification.icon }}"></i>
+                <h4>{{ specification.title }}</h4>
+                <p>{{ specification.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+    body{
+        color:#233269;
+    }
+    /* Custom Styles */
+    .section-title {
+        margin-left: 15px;
+        color: #233269;
+        position: relative;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        margin-top: 20px;
+    }
+
+    .section-title:before {
+        content: '';
+        position: absolute;
+        left: -15px;
+        top: 5px;
+        height: 70%;
+        width: 5px;
+        background: #ffc107;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+        padding: 0 15px;
+    }
+
+    .service-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        transition: transform 0.3s ease;
+        position: relative;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .service-icon {
+        font-size: 2.5rem;
+        color: #233269;
+        margin-bottom: 20px;
+    }
+
+    .service-features {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .service-features li {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .service-badge {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        background: #ffc107;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        box-shadow: 0 5px 15px rgba(250, 246, 120, 0.3);
+    }
+
+    .advantages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+        padding: 0 15px;
+    }
+
+    .advantage-card {
+        text-align: center;
+        padding: 30px;
+        margin-top: 30px;
+        background: white;
+        color:#233269;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease;
+    }
+
+    .advantage-card i { 
+        font-size: 2.5rem;
+        color: #233269;
+        margin-bottom: 20px;
+    }
+
+    .advantage-card:hover {
+        transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+        .hero-service {
+            padding: 80px 20px;
+        }
+        
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .section-title {
+            margin-left: 10px;
+            font-size: 2rem;
+        }
+        
+        .section-title:before {
+            left: -10px;
+            width: 4px;
+        }
+    }
+</style>
+
+{% endblock %}

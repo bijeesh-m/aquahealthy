@@ -1,0 +1,1035 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Default Title{% endblock %}</title>
+    <!-- Meta Description -->
+    <meta name="description" content="{% block description %}This is the default description for the page.{% endblock %}">
+
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="{% block keywords %}keyword1, keyword2, keyword3, keyword4{% endblock %}">
+    
+    <!-- Google Site Verification -->
+    <meta name="google-site-verification" content="#" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9V8K5L0EPX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-9V8K5L0EPX');
+    </script>
+        
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/aqufavicon.png' %}"/>
+
+    <!-- FontAwesome CDN for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- BoxIcons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" />
+
+    <!-- Include Google Font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+    <style>
+
+        :root {            
+            --navbar-bottom-height: 70px;
+        }
+        
+        /* General Styles */
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;        
+            padding-bottom: var(--navbar-bottom-height);
+        }
+
+        /* Base Styles */
+        :root {
+            --primary-color: #233269;
+            --secondary-color: #ffffff;
+            --accent-color: #f4b41a;
+        }
+
+        .navbar {
+            background: var(--secondary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Desktop Navigation */
+        .navbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .navbar-logo img {
+            height: 90px; 
+            width: 120px;
+        }
+
+        .desktop-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-btn {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .main-cta {
+            background: var(--primary-color);
+            color: var(--secondary-color) !important;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .main-cta:hover {
+            background: #1a2657;
+        }
+
+        /* Mobile Toggler */
+        .navbar-toggler {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .toggler-bar {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--primary-color);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: var(--secondary-color);
+            position: absolute;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .mobile-menu a {
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: #f8f9fa;
+        }
+
+        /* Bottom Navbar */
+        .navbar-bottom {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--secondary-color);
+            padding: 1rem;
+            justify-content: space-around;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .bottom-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .bottom-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .desktop-menu,
+            .contact-section {
+                display: none;
+            }
+
+            .navbar-toggler {
+                display: block;
+            }
+
+            .navbar-bottom {
+                display: flex;
+            }
+
+            .navbar-top {
+                padding: 1rem;
+            }
+
+            /* Active Toggler Animation */
+            .navbar-toggler.active .toggler-bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .navbar-toggler.active .toggler-bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .navbar-toggler.active .toggler-bar:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+
+        /* btn style */
+
+        .btn-cta.common{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #233269 0%, #3b4a9e 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(35, 50, 105, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-cta.common:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(35, 50, 105, 0.3);
+            background: linear-gradient(135deg, #3b4a9e 0%, #233269 100%);
+        }
+        
+        .btn-cta.common:active {
+            transform: translateY(0);
+        }
+        
+        .btn-cta.common svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+        
+        /* Animation effects */
+        .btn-cta.common::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .btn-cta.common:hover::after {
+            left: 50%;
+            top: 50%;
+        }
+        
+        @media (max-width: 768px) {
+            .add-testimonial {
+                margin-top: 40px;
+            }
+            
+            .btn-cta.common {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .btn-cta.common svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+        
+        /* section title style */
+
+        .section-title {
+            margin-left: 15px;
+            color: #233269;
+            position: relative;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+    
+        .section-title:before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 5px;
+            height: 70%;
+            width: 5px;
+            background: #ffc107;
+        }
+        
+        /* Hero Section Styles */        
+        .all-hero {
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+            height: 90vh;
+            color: white;
+            display: flex;
+            align-items: flex-end; /* Align content to bottom */
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .all-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0, 1, 4, 0.9), transparent);
+            z-index: 1;
+        }
+        
+        .all-hero .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 90%;
+            padding: 20px;
+            margin-bottom: 5%;
+/*             background-color: rgba(0, 0, 0, 0.4);  */
+            border-radius: 8px; /* Optional rounded corners */
+        }
+        
+        .all-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .all-hero {
+                height: 50vh;
+            }
+            .all-hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero-button {
+                padding: 10px 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .all-hero {
+                height: 45vh;
+                padding: 10px;
+            }
+            .all-hero h1 {
+                font-size: 2.2rem;
+            }
+            .all-hero p {
+                font-size: 1rem;
+            }
+            .hero-button {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .all-hero {
+                height: 40vh;
+            }
+            .all-hero h1 {
+                font-size: 1.8rem;
+            }
+            .all-hero p {
+                font-size: 0.9rem;
+            }
+            .hero-button {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+
+    /* Footer Styles */
+
+    .footer {
+        background-color: #f8f9fa;
+        color: #233269;
+        padding: 60px 20px 20px;
+        margin-top: 60px;
+    }
+
+    
+    
+    .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-section {
+            flex: 1 1 200px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+        
+        .footer-heading {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #233269; /* White heading color */
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background-color: #233269; /* White underline for headings */
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            color: #233269; /* Light gray text color */
+            line-height: 1.6;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #233269; /* Light gray text color */
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #233269; /* White hover color */
+        }
+        
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            color: #233269; /* Light gray text color */
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #233269; /* Light border color */
+            margin-top: 40px;
+            font-size: 14px;
+            color: #233269; 
+        }
+        
+        .footer-bottom a {
+            color: #ffc107; /* White link color */
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-bottom a:hover {
+            color: #ffc107; /* Light gray hover color */
+        }
+        
+        /* Hide Footer on Mobile and Tablet */
+        @media (max-width: 768px) {
+            .footer {
+                display: none; /* Hide footer on mobile and tablet */
+            }
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background-color: #233269;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .footer-social a i {
+            color: white;
+            font-size: 18px;
+        }
+        
+        .footer-social a:hover {
+            background-color: #1a2652;
+            transform: translateY(-2px);
+        }
+        
+        /* Update contact icons to match */
+        .footer-contact i {
+            margin-right: 10px;
+            color: #233269; /* Changed to match theme color */
+            font-size: 16px;
+            background-color: rgba(35, 50, 105, 0.1);
+            padding: 8px;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            text-align: center;
+        }
+        
+        /* Optional: Add hover effect to contact items */
+        .footer-contact li:hover i {
+            background-color: rgba(35, 50, 105, 0.2);
+        }
+        
+        /* Keep existing media query */
+        @media (max-width: 768px) {
+            .footer {
+                display: none;
+            }
+        }
+
+        
+        /* notification alert */
+        .modern-alert-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            transform: translateY(100%);
+            animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .alert-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+        
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .alert-icon {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            display: grid;
+            place-items: center;
+        }
+        
+        .alert-icon svg {
+            width: 1.75rem;
+            height: 1.75rem;
+            color: white;
+        }
+        
+        .alert-body {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+        
+        .alert-text {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .alert-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+                    
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .alert-container {
+                padding: 1rem;
+            }
+        
+            .alert-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        
+            .alert-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        
+            .modern-cta {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .alert-title {
+                font-size: 1rem;
+            }
+        
+            .alert-text {
+                font-size: 0.875rem;
+            }
+        
+            .modern-cta {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            } 
+        }
+
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* CTA section style */
+        .cta-section {
+            background: linear-gradient(rgba(35, 50, 105, 0.9), rgba(35, 50, 105, 0.9)),
+                    url('{% static "images/water-drop-bg.jpg" %}');
+            color: white;
+            margin-top: 80px;
+            margin-bottom: 80px;
+            padding: 80px 0;
+            text-align: center;
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.1);
+        }
+
+    /* WhatsApp Floating Button Styling */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 60px; /* Moved higher */
+        right: 15px;
+        background-color: #25D366;
+        color: white;
+        padding: 8px 12px; /* Slightly smaller */
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        z-index: 999;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+    
+    .whatsapp-float:hover {
+        background-color: #1ebe5d;
+    }
+
+    .whatsapp-float i {
+        font-size: 1.3rem;
+    }
+
+    .whatsapp-text {
+        white-space: nowrap;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 40px;
+                padding: 6px 10px;
+                font-size: 0.85rem;
+            }
+
+            .whatsapp-float i {
+                font-size: 1.1rem;
+            }
+        }
+        
+    a{
+      color: #233269;
+      text-decoration: none;
+    }
+    </style>
+</head>
+<body>
+
+    
+    <nav class="navbar">
+        <!-- Top Navbar -->
+        <div class="navbar-top">
+            <!-- Logo -->
+            <a href="{% url 'home' %}" class="navbar-logo">
+                <img src="{% static 'images/Aqua healthy logo.png' %}" alt="Logo" class="logo-img">
+            </a>
+    
+            <!-- Desktop Navigation -->
+            <ul class="desktop-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+                <li><a href="{% url 'products' %}" class="nav-link">Products</a></li>
+                <li><a href="{% url 'services' %}" class="nav-link">Services</a></li>
+                <li><a href="{% url 'blog' %}" class="nav-link">Blog</a></li>
+                <li><a href="{% static "brouchure/Clients.pdf" %}" class="nav-link">Clients</a></li>
+                <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>                
+            </ul>
+    
+            <!-- Contact Section -->
+            <div class="contact-section">                
+                <a href="tel:7994002714" class="main-cta"><i class="fas fa-phone"></i></a>
+            </div>
+    
+            <!-- Mobile Toggler -->
+            <button class="navbar-toggler" aria-label="Toggle navigation">
+                <span class="toggler-bar"></span>
+                <span class="toggler-bar"></span>
+                <span class="toggler-bar"></span>
+            </button>
+        </div>
+    
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'products' %}">Products</a></li>
+                <li><a href="{% url 'services' %}">Services</a></li>
+                <li><a href="{% url 'blog' %}">Blog</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% static "brouchure/Clients.pdf" %}">Clients</a></li>
+                <li><a href="{% static "brouchure/aquahealthy.pdf" %}" target="_blank">Brochure</a></li>
+            </ul>
+        </div>
+    
+        <!-- Bottom Navbar (Mobile Only) -->
+        <div class="navbar-bottom">
+            <a href="{% url 'home' %}" class="bottom-icon"><i class="fas fa-home"></i></a>
+            <a href="{% url "about" %}" class="bottom-icon"><i class="fas fa-info-circle"></i></a>
+            <a href="{% url "products" %}" class="bottom-icon"><i class="fas fa-box-open"></i></a>                        
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    {% if request.resolver_match.url_name != 'home' %}
+        <section class="all-hero" style="background-image: url('{% block hero_image %}{% endblock %}');">        
+            <div class="container">
+                <h1>{% block hero_title %}{% endblock hero_title %}</h1>
+                <p>{% block hero_description %}{% endblock hero_description %}</p>
+                <a>{% block hero_button %}{% endblock hero_button %}</a>
+            </div>
+        </section>
+    {% endif %}
+
+
+
+    {% block content %}{% endblock content%}
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9288004912" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="bx bxl-whatsapp"></i>
+        <span class="whatsapp-text">Chat with Our Service Team</span>
+    </a>
+    
+    {% block  notification%}
+    <div class="modern-alert-banner" id="notificationAlert">
+        <div class="alert-container">
+            <div class="alert-content">
+                <div class="alert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                </div>
+                <div class="alert-body">
+                    <p class="alert-title">Discover Kangen Water®</p>
+                    <p class="alert-text">Transform your water experience with advanced ionization technology</p>
+                </div>
+                <div class="alert-actions">
+                    <a href="{% url 'kangen' %}" class="btn-cta common">
+                        Explore Now
+                        <i class="fas fa-arrow-right"></i> <!-- Font Awesome arrow icon -->
+                    </a>                                    
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock notification %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- About Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">About Us</h3>
+                <p class="footer-text">We are committed to providing innovative water purification solutions. Our mission is to deliver clean and safe water through advanced technology.</p>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">                                
+                    <li><a href="{% url 'products' %}">Products</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">Contact Us</h3>
+                <ul class="footer-contact">
+                    <li><a href="https://maps.app.goo.gl/VkQPwFAPTUxDFeGy9">Chelembra
+                        Spinningmill, Chelembra, Idhimuzhi, Kakkanjeri Malappuram, Kerala, 673636 India</a></li>
+                    <li><a href="tel:7994002714">+91 7994002714</a></li>
+                    <li><a href="mailto:info@aquahealthy.in">info@aquahealthy.in</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-section">
+                <h3 class="footer-heading">Follow Us</h3>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/share/15jC5ZvA2i/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@AQUAHEALTHY" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/aqua_healthy?igsh=bnRyZGZwbXl6MG9s" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/company/106043606/admin/dashboard/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Aquahealthy Water Treatment. All Rights Reserved.Powered by
+                <a href="https://creativio.in/" target="_blank"> Creativio Media & Advertising LLP</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggler = document.querySelector('.navbar-toggler');
+            const mobileMenu = document.querySelector('.mobile-menu');
+        
+            toggler.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+        
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.navbar-top') && !event.target.closest('.mobile-menu')) {
+                    toggler.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+        function closeNotification() {
+            document.getElementById('notificationAlert').style.display = 'none';
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            function showNotification() {
+                let notification = document.getElementById("notificationAlert");
+                if (notification) {
+                    notification.style.display = "flex"; // Show the notification
+                    setTimeout(hideNotification, 5000); // Hide after 5 seconds
+                }
+            }
+        
+            function hideNotification() {
+                let notification = document.getElementById("notificationAlert");
+                if (notification) {
+                    notification.style.display = "none"; // Hide the notification
+                }
+            }
+        
+            function closeNotification() {
+                hideNotification(); // Allow manual closing
+            }
+        
+            // Show notification on page load
+            showNotification();
+        
+            // Repeat every 3 minutes (180,000 ms)
+            setInterval(showNotification, 18000);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const alert = document.getElementById('notificationAlert');
+            const closeBtn = alert.querySelector('.close-btn');
+            
+            closeBtn.addEventListener('click', () => {
+                alert.style.transform = 'translateY(100%)';
+                setTimeout(() => alert.remove(), 300);
+            });
+        });
+        
+    </script>
+
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+</body>
+</html>

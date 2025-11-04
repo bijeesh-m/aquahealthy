@@ -1,0 +1,2522 @@
+{% extends "base.html" %} 
+{% load static %} 
+{% block title %}AquaHealthy | Water
+Solutions Packages{% endblock %} 
+{% block description %}Explore our premium
+water treatment packages featuring cutting-edge technology and sustainable
+solutions.{% endblock %} 
+{% block keywords %}water packages, purification
+systems, wastewater treatment, rainwater harvesting{% endblock %}
+
+{% block hero_image %}{% static "images/banner img.jpg" %}{% endblock %}
+{% block hero_title %}
+<h1>
+  "Pure Water, <br />
+  Healthy Life with AquaHealthy"
+</h1>
+{% endblock hero_title %} {% block hero_description %}
+<p style="color: #ffc107">
+  Advanced water purification systems for homes & businesses
+</p>
+{% endblock hero_description %} {% block hero_button %}
+<a href="tel:+919947486619" class="btn-cta common">Get Free Consultation</a>
+{% endblock hero_button %} {% block content %}
+
+<!-- Section Navigator -->
+<nav class="section-nav">
+  <div class="container">
+    <div class="nav-track">
+      <a href="#purification" class="nav-item active" data-scroll>
+        <i class="fas fa-tint nav-icon"></i>
+        Purification
+      </a>
+
+      <a href="#wastewater" class="nav-item" data-scroll>
+        <i class="fas fa-recycle nav-icon"></i>
+        Wastewater
+      </a>
+
+      <a href="#rainwater" class="nav-item" data-scroll>
+        <i class="fas fa-cloud-rain nav-icon"></i>
+        Rainwater
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Purification Systems -->
+<section id="purification" class="package-section gradient-section">
+  <div class="container">
+    <!-- Introduction -->
+    <div class="section-intro">
+      <h2 class="section-title">Industrial Purification Systems</h2>
+      <p class="section-lead">
+        Advanced filtration solutions for critical applications
+      </p>
+    </div>
+
+    <!-- Detailed Description -->
+    <div class="description">
+      <p>
+        Purification systems are vital for delivering clean, safe water across
+        residential, commercial, and industrial settings. By removing
+        impurities, contaminants, and harmful substances, these systems ensure
+        water is suitable for drinking, manufacturing processes, or other
+        specialized applications. Our industrial-grade purification solutions
+        are engineered to meet the highest standards of efficiency, reliability,
+        and sustainability.
+      </p>
+    </div>
+
+    <!-- Types of Systems -->
+    <div class="types-of-systems">
+      <h3>Types of Purification Systems</h3>
+      <p>
+        We offer a variety of purification technologies tailored to diverse
+        needs:
+      </p>
+      <ul>
+        <li>
+          <strong>Reverse Osmosis (RO)</strong>: Employs a semi-permeable
+          membrane to eliminate ions, molecules, and larger particles,
+          delivering ultra-pure water.
+        </li>
+        <li>
+          <strong>Ultraviolet (UV) Filtration</strong>: Uses UV light to
+          neutralize bacteria, viruses, and other pathogens without chemicals.
+        </li>
+        <li>
+          <strong>Activated Carbon Filtration</strong>: Adsorbs organic
+          compounds, chlorine, and odors, enhancing water taste and quality.
+        </li>
+        <li>
+          <strong>Ion Exchange</strong>: Removes specific ions to soften water
+          and prevent scaling in industrial equipment.
+        </li>
+      </ul>
+    </div>
+
+  <!-- Our Products -->
+  <div class="product-grid">
+    {% for product in products %}
+      <div class="product-card" data-category="{{ product.category }}">
+        <div class="card-header">
+          <span class="product-badge">{{ product.get_category_display }}</span>
+            <div class="product-image">
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                <div class="image-overlay"></div>
+            </div>
+        </div>
+      <div class="card-body">
+        <h3 class="product-title">{{ product.name }}</h3>
+          <div class="product-actions">
+            <a href="product_details.html" class="product-cta">
+              <span>View Details</span>
+              <i class="fas fa-arrow-right"></i> <!-- Font Awesome arrow icon -->
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+
+    <!-- Components and Spare Parts -->
+    <div class="components-spare-parts">
+      <h3>Components & Spare Parts</h3>
+      <p class="components-lead">
+        Our systems are built with high-quality components, ensuring reliability
+        and ease of maintenance. Key components include:
+      </p>
+      <ul>
+        <li>
+          <strong>Membranes</strong>: High-performance RO membranes for superior
+          filtration.
+        </li>
+        <li>
+          <strong>Filters</strong>: Multi-stage filters for comprehensive
+          purification.
+        </li>
+        <li>
+          <strong>Pumps</strong>: Energy-efficient pumps for consistent water
+          flow.
+        </li>
+        <li>
+          <strong>Control Systems</strong>: Smart monitoring systems for
+          real-time performance tracking.
+        </li>
+      </ul>
+      <div class="components-gallery">
+        <div class="gallery-item">
+          <img
+            src="{% static 'images/RO Membrane.webp' %}"
+            alt="RO Membrane"
+            loading="lazy"
+          />
+          <p class="gallery-caption">RO Membrane</p>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="{% static 'images/Filter Cartridge.webp' %}"
+            alt="Filter Cartridge"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Filter Cartridge</p>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="{% static 'images/water pump.png' %}"
+            alt="Water Pump"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Water Pump</p>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="{% static 'images/controlsystem.png' %}"
+            alt="Control System"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Control System</p>
+        </div>
+      </div>
+      <p>
+        We also provide a full range of spare parts to keep your system running
+        smoothly. Contact us for replacements or upgrades.
+      </p>
+      <a href="{% url 'products' %}" class="btn-cta common">
+        Explore Our Products <i class="fa-solid fa-arrow-right"></i>
+    </a>    
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="why-choose-us">
+      <h3>Why Choose Our Systems?</h3>
+      <p>
+        Our purification systems stand out for their quality and performance:
+      </p>
+      <ul>
+        <li>
+          <strong>High Efficiency</strong>: Maximum purification with minimal
+          energy use.
+        </li>
+        <li>
+          <strong>Durability</strong>: Constructed with robust materials for
+          long-term use.
+        </li>
+        <li>
+          <strong>Easy Maintenance</strong>: Designed for simple upkeep with
+          accessible spare parts.
+        </li>
+        <li>
+          <strong>Expert Support</strong>: Dedicated team available for
+          installation, maintenance, and troubleshooting.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Technical Specifications & Pricing -->
+    <div class="system-showcase">
+      <h3>Featured System: Industrial RO Plant</h3>
+      <div class="preview-card">
+        <div class="preview-media">
+          <img
+            src="{% static 'images/roplant.jpg' %}"
+            alt="RO System"
+            loading="lazy"
+            class="parallax-img"
+          />
+          <div class="spec-overlay">
+            <div class="spec-bubble" style="top: 20%; left: 30%">
+              <div class="bubble-content">5-Stage Filtration</div>
+            </div>
+            <div class="spec-bubble" style="top: 40%; left: 60%">
+              <div class="bubble-content">Smart Controls</div>
+            </div>
+            <div class="spec-bubble" style="top: 70%; left: 20%">
+              <div class="bubble-content">High-Pressure Pump</div>
+            </div>            
+          </div>
+          <p>An Industrial Reverse Osmosis (RO) Plant is a highly efficient water purification system designed to remove contaminants, dissolved solids, and impurities from large volumes of water. Using advanced membrane technology, it ensures high-quality water output, making it ideal for industries such as pharmaceuticals, food and beverage, textiles, power plants, and chemical processing. </p>
+          <p>These systems operate with precision, reducing Total Dissolved Solids (TDS), heavy metals, and harmful bacteria, providing safe and reliable water for industrial applications. With energy-efficient operation, robust construction, and minimal maintenance, Industrial RO Plants offer a cost-effective and sustainable water treatment solution, ensuring compliance with environmental and industry standards.</p>
+        </div>
+        <div class="preview-details">
+          <div class="tech-specs">
+            <div class="spec-card glow-card">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
+                  />
+                </svg>
+              </div>
+              <div class="spec-info">
+                <div class="spec-value">10,000+ GPD</div>
+                <div class="spec-label">Capacity</div>
+              </div>
+            </div>
+            <div class="spec-card glow-card">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z"
+                  />
+                </svg>
+              </div>
+              <div class="spec-info">
+                <div class="spec-value">99.9%</div>                
+                <div class="spec-label">Purity Rate</div>
+              </div>
+            </div>
+          </div>
+          <div class="pricing-card glow-card">
+            <div class="price-header">
+              <h3>Standard Package</h3>              
+            </div>
+            <ul class="feature-list">
+              <li>Industrial RO System</li>
+              <li>Smart Monitoring</li>
+              <li>5-Year Warranty</li>
+              <li>Installation Support</li>
+            </ul>
+            <div class="cta-group">              
+              <a href="{% url 'contact' %}" class="btn-cta common">Custom Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Get in Touch -->
+    <div class="get-in-touch">
+      <h3>Get Started Today</h3>
+      <p>
+        Need a tailored purification solution? Reach out for a custom quote or
+        more details about our systems and services.
+      </p>
+      <a href="{% url 'contact' %}" class="btn-cta common">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- Wastewater Solutions -->
+<section id="wastewater" class="package-section dark-section">
+  <div class="container">
+    <!-- Introduction -->
+    <div class="section-intro">
+      <h2 class="section-title">Advanced Wastewater Solutions</h2>
+      <p class="section-lead" style="color: #fff;">
+        Complete treatment & recycling systems for sustainable water management
+      </p>
+    </div>
+
+    <!-- Detailed Description -->
+    <div class="description">
+      <p style="color: #fff;">
+        Wastewater treatment is critical for environmental protection and
+        sustainable water use. Our advanced wastewater solutions are engineered
+        to efficiently treat and recycle water, minimizing environmental impact
+        and complying with regulations. Whether it’s industrial effluents or
+        municipal waste, our systems deliver reliable purification and enable
+        water reuse across various applications.
+      </p>
+    </div>
+
+    <!-- Wastewater Treatment Process -->
+    <div class="treatment-process">
+      <h3>Wastewater Treatment Process</h3>
+      <p>
+        Our systems employ a multi-stage process to ensure water is thoroughly
+        purified and safe for reuse or discharge:
+      </p>
+      <div class="process-diagram">
+        <div class="stage-card">
+          <div class="stage-header">1. Primary Treatment</div>
+          <div class="stage-content">
+            Sedimentation & Screening: Removes large solids and debris from
+            wastewater.
+          </div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-header">2. Secondary Treatment</div>
+          <div class="stage-content">
+            Biological Processes: Uses microorganisms to break down organic
+            matter.
+          </div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-header">3. Tertiary Treatment</div>
+          <div class="stage-content">
+            Advanced Filtration: Eliminates remaining impurities and pathogens.
+          </div>
+        </div>
+        <div class="stage-card">
+          <div class="stage-header">4. Disinfection</div>
+          <div class="stage-content">
+            UV or Chlorine Treatment: Ensures water is safe and free of harmful
+            bacteria.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Wastewater Systems -->
+    <div class="our-systems">
+      <h3>Our Wastewater Treatment Systems</h3>
+      <p>
+        We provide tailored solutions for various needs and scales, from
+        industrial to residential applications:
+      </p>
+      <div class="system-gallery">
+        <div class="gallery-item">
+          <img
+            src="{% static "images/Industrial Wastewater System.png" %}"
+            alt="Industrial Wastewater System"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Industrial Wastewater System</p>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="{% static "images/Municipal Wastewater System.png" %}"
+            alt="Municipal Wastewater System"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Municipal Wastewater System</p>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="{% static "images/Water Recycling System.png" %}"
+            alt="Water Recycling System"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Water Recycling System</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Components and Spare Parts -->
+    <div class="components-spare-parts">
+      <h3 style="color: #fff;">Key Components & Spare Parts</h3>
+      <p style="color: #fff;">
+        Our systems are equipped with high-quality components designed for
+        durability and efficiency:
+      </p>
+      <ul>
+        <li style="color: #fff;">
+          <strong>Screens & Filters</strong>: Capture large debris and fine
+          particles for initial treatment.
+        </li>
+        <li style="color: #fff;">
+          <strong>Aeration Systems</strong>: Provide oxygen to support
+          biological treatment processes.
+        </li>
+        <li style="color: #fff;">
+          <strong>Sludge Handling Equipment</strong>: Efficiently manage and
+          dispose of sludge byproducts.
+        </li>
+        <li style="color: #fff;">
+          <strong>Control Panels</strong>: Offer automated monitoring and system
+          control.
+        </li>
+      </ul>
+      <div class="components-gallery">
+        <div class="gallery-item">
+          <img src="{% static "images/ScreenFilter.png" %}" alt="Screen Filter" loading="lazy" />
+          <p class="gallery-caption" style="color: #fff;">Screen Filter</p>
+        </div>
+        <div class="gallery-item">
+          <img src="{% static "images/Aeration System.png" %}" alt="Aeration System" loading="lazy" />
+          <p class="gallery-caption" style="color: #fff;">Aeration System</p>
+        </div>
+        <div class="gallery-item">
+          <img src="{% static "images/Sludge Pump.png" %}" alt="Sludge Pump" loading="lazy" />
+          <p class="gallery-caption" style="color: #fff;">Sludge Pump</p>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="{% static "images/Control Panel.png" %}"
+            alt="Control Panel"
+            loading="lazy"
+          />
+          <p class="gallery-caption" style="color: #fff;">Control Panel</p>
+        </div>
+      </div>
+      <p style="color: #fff;">
+        We supply a full range of spare parts to keep your system running
+        smoothly. Contact us for maintenance or replacements.
+      </p>
+    </div>
+
+    <!-- Benefits of Our Systems -->
+    <div class="benefits">
+      <h3>Why Choose Our Wastewater Solutions?</h3>
+      <ul>
+        <li>
+          <strong>High Efficiency</strong>: Recovers up to 95% of water for
+          reuse.
+        </li>
+        <li>
+          <strong>Environmentally Friendly</strong>: Reduces pollution and
+          conserves natural resources.
+        </li>
+        <li>
+          <strong>Cost-Effective</strong>: Lowers operating costs with
+          energy-efficient designs.
+        </li>
+        <li>
+          <strong>Regulatory Compliance</strong>: Meets local and international
+          standards.
+        </li>
+        <li>
+          <strong>Customizable</strong>: Solutions tailored to your specific
+          needs.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Technical Specifications & Pricing -->
+    <div class="system-showcase">
+      <h3 style="color: #fff;">Featured System: Industrial Wastewater Treatment Plant</h3>
+      <div class="preview-card">
+        <div class="preview-media">
+          <img
+            src="{% static "images/Industrial Wastewater System.png" %}"
+            alt="Industrial Wastewater System"
+            loading="lazy"
+            class="parallax-img"
+          />
+          <div class="spec-overlay">
+            <div class="spec-bubble" style="top: 20%; left: 30%">
+              <div class="bubble-content">Multi-Stage Filtration</div>
+            </div>
+            <div class="spec-bubble" style="top: 40%; left: 60%">
+              <div class="bubble-content">Automated Controls</div>
+            </div>
+            <div class="spec-bubble" style="top: 70%; left: 20%">
+              <div class="bubble-content">Energy-Efficient Design</div>
+            </div>
+          </div>
+          <p style="color:#232323;">An Industrial Wastewater Treatment Plant is a specialized system designed to treat and purify wastewater generated from industrial processes before it is discharged or reused. These plants utilize advanced treatment technologies, including chemical, biological, and physical processes, to remove pollutants such as heavy metals, oils, chemicals, and suspended solids.</p>
+          <p style="color:#232323;">By ensuring compliance with environmental regulations, they help industries minimize their ecological footprint while promoting water conservation. Industrial wastewater treatment systems are essential for sectors such as manufacturing, pharmaceuticals, textiles, and food processing, offering a sustainable and cost-effective solution to manage wastewater responsibly and protect natural water sources.</p>
+        </div>
+        <div class="preview-details">
+          <div class="tech-specs">
+            <div class="spec-card glow-card">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
+                  />
+                </svg>
+              </div>
+              <div class="spec-info">
+                <div class="spec-value">50,000 GPD</div>
+                <div class="spec-label">Capacity</div>
+              </div>
+            </div>
+            <div class="spec-card glow-card">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z"
+                  />
+                </svg>
+              </div>
+              <div class="spec-info">
+                <div class="spec-value">95%</div>
+                <div class="spec-label">Water Recovery</div>
+              </div>
+            </div>
+          </div>
+          <div class="pricing-card glow-card">
+            <div class="price-header">
+              <h3>Standard Package</h3>             
+            </div>
+            <ul class="feature-list">
+              <li>Complete Treatment System</li>
+              <li>Automated Monitoring</li>
+              <li>5-Year Warranty</li>
+              <li>Installation & Training</li>
+            </ul>
+            <div class="cta-group">              
+              <a href="/contact" class="btn-cta common">Custom Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Get in Touch -->
+    <div class="get-in-touch">
+      <h3 style="color: #fff;">Ready to Upgrade Your Wastewater Management?</h3>
+      <p style="color:#C0C0C0;">
+        Contact us for a custom solution or to learn more about our wastewater
+        treatment systems.
+      </p>
+      <a href="/contact" class="btn-cta common">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- Rainwater Harvesting -->
+<section id="rainwater" class="package-section gradient-section">
+  <div class="container">
+    <!-- Introduction -->
+    <div class="section-intro">
+      <h2 class="section-title">Smart Rainwater Systems</h2>
+      <p class="section-lead">
+        Sustainable water conservation solutions for a greener future
+      </p>
+    </div>
+
+    <!-- Detailed Description -->
+    <div class="description">
+      <p>
+        Rainwater harvesting is a sustainable practice that captures and stores
+        rainwater for various uses, reducing reliance on traditional water
+        sources. Our smart rainwater systems are designed to maximize efficiency
+        and sustainability, making them ideal for residential, commercial, and
+        industrial applications.
+      </p>
+    </div>
+
+    <!-- Types of Systems -->
+    <div class="types-of-systems">
+      <h3>Types of Rainwater Harvesting Systems</h3>
+      <p>We offer a range of systems tailored to different needs and scales:</p>
+      <ul>
+        <li>
+          <strong>Residential Systems</strong>: Compact and easy to install,
+          perfect for homes with basic filtration and smaller storage tanks.
+        </li>
+        <li>
+          <strong>Commercial Systems</strong>: Higher capacity storage and
+          advanced filtration for businesses and larger properties.
+        </li>
+        <li>
+          <strong>Industrial Systems</strong>: Robust solutions with large
+          storage, sophisticated monitoring, and integration with industrial
+          processes.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Components and Spare Parts -->
+    <div class="components-spare-parts">
+      <h3>Key Components & Spare Parts</h3>
+      <p>
+        Our systems are built with high-quality components for durability and
+        efficiency:
+      </p>
+      <ul>
+        <li>
+          <strong>Collection Surfaces</strong>: Roofs or surfaces designed to
+          capture rainwater.
+        </li>
+        <li>
+          <strong>Gutters & Downspouts</strong>: Channel water to the storage
+          tank.
+        </li>
+        <li><strong>Filters</strong>: Remove debris and contaminants.</li>
+        <li>
+          <strong>Storage Tanks</strong>: Available in various sizes to suit
+          your needs.
+        </li>
+        <li><strong>Pumps</strong>: Facilitate water distribution.</li>
+        <li>
+          <strong>Monitoring Systems</strong>: IoT-enabled for real-time
+          management.
+        </li>
+      </ul>
+      <div class="components-gallery">
+        <div class="gallery-item">
+          <img
+            src="{% static "images/Collection Surface.png" %}"
+            alt="Collection Surface"
+            loading="lazy"
+          />
+          <p class="gallery-caption">Collection Surface</p>
+        </div>
+        <div class="gallery-item">
+          <img src="{% static "images/Filter System.png" %}" alt="Filter System" loading="lazy" />
+          <p class="gallery-caption">Filter System</p>
+        </div>
+        <div class="gallery-item">
+          <img src="{% static "images/Storage Tank.png" %}" alt="Storage Tank" loading="lazy" />
+          <p class="gallery-caption">Storage Tank</p>
+        </div>
+        <div class="gallery-item">
+          <img src="{% static "images/Water Pump rain.png" %}" alt="Water Pump" loading="lazy" />
+          <p class="gallery-caption">Water Pump</p>
+        </div>
+      </div>
+      <p>
+        Spare parts are readily available to ensure your system remains
+        efficient. Contact us for maintenance or replacements.
+      </p>
+    </div>
+
+    <!-- Benefits and Features -->
+    <div class="benefits-features">
+      <h3>Why Choose Our Rainwater Systems?</h3>
+      <ul>
+        <li>
+          <strong>Sustainability</strong>: Reduces water consumption and
+          environmental impact.
+        </li>
+        <li>
+          <strong>Cost Savings</strong>: Lowers water bills and reduces demand
+          on municipal systems.
+        </li>
+        <li>
+          <strong>Smart Technology</strong>: IoT monitoring for optimal
+          performance and maintenance alerts.
+        </li>
+        <li>
+          <strong>Customizable</strong>: Tailored to your specific needs and
+          property size.
+        </li>
+        <li>
+          <strong>Durability</strong>: Built with high-quality materials for
+          long-term reliability.
+        </li>
+      </ul>
+    </div>
+
+    <!-- System Showcase -->
+    <div class="system-showcase">
+      <h3>Featured System: Residential Pro</h3>
+      <div class="preview-card">
+        <div class="preview-media">
+          <img
+            src="{% static "images/rain water harvesting.jpg" %}"
+            alt="Residential Pro System"
+            loading="lazy"
+            class="parallax-img"
+          />
+          <div class="spec-overlay">
+            <div class="spec-bubble" style="top: 20%; left: 30%">
+              <div class="bubble-content">5KL Storage</div>
+            </div>
+            <div class="spec-bubble" style="top: 40%; left: 60%">
+              <div class="bubble-content">IoT Monitoring</div>
+            </div>
+            <div class="spec-bubble" style="top: 70%; left: 20%">
+              <div class="bubble-content">Multi-Stage Filtration</div>
+            </div>
+          </div>
+          <p>The Residential Pro Rainwater Harvesting System is an innovative and efficient solution designed to collect, filter, and store rainwater for household use. This system helps homeowners reduce dependency on municipal water supplies, lower utility bills, and promote sustainable water conservation.</p><p> Equipped with advanced filtration and storage technology, it ensures safe and clean water for non-potable applications such as irrigation, laundry, flushing, and even potable use with additional treatment. The Residential Pro system is easy to install, low-maintenance, and environmentally friendly, making it an ideal choice for eco-conscious homeowners looking to maximize water efficiency and sustainability.</p>
+        </div>
+        <div class="preview-details">
+          <div class="tech-specs">
+            <div class="spec-card glow-card">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"
+                  />
+                </svg>
+              </div>
+              <div class="spec-info">
+                <div class="spec-value">5,000 L</div>
+                <div class="spec-label">Storage Capacity</div>
+              </div>
+            </div>
+            <div class="spec-card glow-card">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z"
+                  />
+                </svg>
+              </div>
+              <div class="spec-info">
+                <div class="spec-value">Smart</div>
+                <div class="spec-label">IoT Monitoring</div>
+              </div>
+            </div>
+          </div>
+          <div class="pricing-card glow-card">
+            <div class="price-header">
+              <h3>Residential Pro</h3>            
+            </div>
+            <ul class="feature-list">
+              <li>5KL Storage Tank</li>
+              <li>IoT Monitoring System</li>
+              <li>Multi-Stage Filtration</li>
+              <li>5-Year Warranty</li>
+            </ul>
+            <div class="cta-group">              
+              <a href="/contact" class="btn-cta common">Custom Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Get in Touch -->
+    <div class="get-in-touch">
+      <h3>Start Your Rainwater Harvesting Journey</h3>
+      <p>
+        Contact us to learn more or to get a custom quote for your property.
+      </p>
+      <a href="/contact" class="btn-cta common">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  :root {
+    --primary: #1a237e;    
+    --accent: #ffc107;
+    --dark: #0a1f44;
+    --light: #f8f9fe;
+  }
+
+  body{
+    background-color: var(--light);
+    color: var(--primary);
+  }
+
+  /* Section Styles */
+  .package-section {
+    padding: 8rem 0;
+  }
+
+  .gradient-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f4ff 100%);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #1a237e, #3949ab);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-lead {
+    font-size: 1.25rem;    
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Description */
+  .description {
+    margin-bottom: 4rem;
+  }
+
+  .description p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  /* Types of Systems */
+  .types-of-systems {
+    margin-bottom: 4rem;
+  }
+
+  .types-of-systems h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .types-of-systems p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .types-of-systems ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .types-of-systems li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  
+
+  /* Our Products */
+  .our-products {
+    margin-bottom: 4rem;
+  }
+
+  .our-products h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .product-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .gallery-item {
+    text-align: center;
+  }
+
+  .product-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .product-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  .gallery-caption {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: red;
+  }
+
+   /* Components and Spare Parts */
+  .components-spare-parts {
+    margin-bottom: 4rem;
+    color:#1a237e;
+  }
+
+  .components-spare-parts h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .components-spare-parts p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;    
+  }
+
+  .components-spare-parts ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 2rem;    
+  }
+
+  .components-spare-parts li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;    
+  } 
+
+  .components-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .components-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .components-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Why Choose Us */
+  .why-choose-us {
+    margin-bottom: 4rem;
+  }
+
+  .why-choose-us h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .why-choose-us p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .why-choose-us ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .why-choose-us li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .why-choose-us strong {
+    color: #333;
+  }
+
+  /* System Showcase */
+  .system-showcase {
+    margin-bottom: 4rem;
+  }
+
+  .system-showcase h3 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    color: #1a237e;
+    text-align: center;
+  }
+
+  .preview-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .preview-media {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .parallax-img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+  }
+
+  .spec-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .spec-bubble {
+    position: absolute;
+    background: rgba(26, 35, 126, 0.8);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .glow-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+
+  .glow-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .tech-specs {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .spec-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .spec-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: #1a237e;
+  }
+
+  .spec-info {
+    color: #333;
+  }
+
+  .spec-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .spec-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .pricing-card {
+    background: #1a237e;
+    color: white;
+  }
+
+  .price-header {
+    text-align: center;
+  }
+
+  .price-tag {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+  }
+
+  .price-note {
+    font-size: 1rem;
+    opacity: 0.7;
+  }
+
+  .feature-list {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn-ghost {
+    padding: 1rem 2rem;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Get in Touch */
+  .get-in-touch {
+    text-align: center;
+  }
+
+  .get-in-touch h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .get-in-touch p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    padding: 1rem 2rem;
+    background: #1a237e;
+    color: white;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #3949ab;
+    box-shadow: 0 5px 20px rgba(26, 35, 126, 0.3);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .preview-card {
+      grid-template-columns: 1fr;
+    }
+    .product-gallery,
+    .components-gallery {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+    .section-lead {
+      font-size: 1rem;
+    }
+    .description p,
+    .types-of-systems li,
+    .our-products p,
+    .components-spare-parts li,
+    .why-choose-us li {
+      font-size: 1rem;
+      color:#000;
+    }
+    .preview-card {
+      padding: 1.5rem;
+    }
+    .spec-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .package-section {
+      padding: 4rem 0;
+    }
+    .container {
+      padding: 0 1rem;
+    }
+    .product-gallery,
+    .components-gallery {
+      grid-template-columns: 1fr;
+    }
+    .cta-group {
+      flex-direction: column;
+    }
+  }
+
+  /* waste water treatment section style*/
+
+  /* Section Styles */
+  .package-section {
+    padding: 8rem 0;
+  }
+
+  .dark-section {
+    background: #121212;
+    color: white;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #fff, #e0e0e0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-lead {
+    font-size: 1.25rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Description */
+  .description {
+    margin-bottom: 4rem;
+  }
+
+  .description p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #ddd;
+  }
+
+  /* Treatment Process */
+  .treatment-process {
+    margin-bottom: 4rem;
+  }
+
+  .treatment-process h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .treatment-process p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #ddd;
+  }
+
+  .process-diagram {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .stage-card {
+    background: #1e1e1e;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .stage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+  }
+
+  .stage-header {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .stage-content {
+    font-size: 1rem;
+    color: #bbb;
+  }
+
+  /* Our Systems */
+  .our-systems {
+    margin-bottom: 4rem;
+  }
+
+  .our-systems h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .our-systems p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #ddd;
+  }
+
+  .system-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .gallery-item {
+    text-align: center;
+  }
+
+  .system-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+  }
+
+  .system-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  .gallery-caption {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: #ccc;
+  }
+
+  /* Components and Spare Parts */
+  .components-spare-parts {
+    margin-bottom: 4rem;
+  }
+
+  .components-spare-parts h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .components-spare-parts p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #ddd;
+  }
+
+  .components-spare-parts ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+
+  .components-spare-parts li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;    
+  }
+
+  .components-spare-parts strong {
+    color: #fff;
+  }
+
+  .components-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .components-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+  }
+
+  .components-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Benefits */
+  .benefits {
+    margin-bottom: 4rem;
+  }
+
+  .benefits h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .benefits ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .benefits li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #ddd;
+  }
+
+  .benefits strong {
+    color: #fff;
+  }
+
+  /* System Showcase */
+  .system-showcase {
+    margin-bottom: 4rem;
+  }
+
+
+  .system-showcase h3 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-align: center;
+  }
+
+  .preview-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: #1e1e1e;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .preview-media {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .parallax-img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+  }
+
+  .spec-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .spec-bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    color: #121212;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .glow-card {
+    background: #1e1e1e;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+
+  .glow-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+  }
+
+  .tech-specs {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .spec-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .spec-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: #fff;
+  }
+
+  .spec-info {
+    color: #fff;
+  }
+
+  .spec-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .spec-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .pricing-card {
+    background: #fff;
+    color: #121212;
+  }
+
+  .price-header {
+    text-align: center;
+  }
+
+  .price-tag {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+  }
+
+  .price-note {
+    font-size: 1rem;
+    opacity: 0.7;
+  }
+
+  .feature-list {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn-ghost {
+    padding: 1rem 2rem;
+    background: transparent;
+    color: #121212;
+    border: 1px solid #121212;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Get in Touch */
+  .get-in-touch {
+    text-align: center;
+  }
+
+  .get-in-touch h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .get-in-touch p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #ddd;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    padding: 1rem 2rem;
+    background: #fff;
+    color: #121212;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #e0e0e0;
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .preview-card {
+      grid-template-columns: 1fr;
+    }
+    .system-gallery,
+    .components-gallery {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+    .section-lead {
+      font-size: 1rem;
+    }
+    .description p,
+    .treatment-process p,
+    .our-systems p,
+    .components-spare-parts li,
+    .benefits li {
+      font-size: 1rem;
+    }
+    .preview-card {
+      padding: 1.5rem;
+    }
+    .spec-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .package-section {
+      padding: 4rem 0;
+    }
+    .container {
+      padding: 0 1rem;
+    }
+    .process-diagram,
+    .system-gallery,
+    .components-gallery {
+      grid-template-columns: 1fr;
+    }
+    .cta-group {
+      flex-direction: column;
+    }
+  }
+
+  /* Rain water section style code */
+
+  /* Section Styles */
+  .package-section {
+    padding: 8rem 0;
+  }
+
+  .gradient-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f4ff 100%);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #1a237e, #3949ab);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-lead {
+    font-size: 1.25rem;
+    {% comment %} color: #333; {% endcomment %}
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Description */
+  .description {
+    margin-bottom: 4rem;
+  }
+
+  .description p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  /* Types of Systems */
+  .types-of-systems {
+    margin-bottom: 4rem;
+  }
+
+  .types-of-systems h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .types-of-systems p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .types-of-systems ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .types-of-systems li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .types-of-systems strong {
+    color: #333;
+  }
+
+  /* Components and Spare Parts */
+  .components-spare-parts {
+    margin-bottom: 4rem;
+  }
+
+  .components-spare-parts h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .components-spare-parts p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .components-spare-parts ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+
+  .components-spare-parts li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .components-spare-parts strong {
+    color: #333;
+  }
+
+  .components-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .gallery-item {
+    text-align: center;
+  }
+
+  .components-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .components-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  .gallery-caption {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: #555;
+  }
+
+  /* Benefits and Features */
+  .benefits-features {
+    margin-bottom: 4rem;
+  }
+
+  .benefits-features h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .benefits-features ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .benefits-features li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .benefits-features strong {
+    color: #333;
+  }
+
+  /* System Showcase */
+  .system-showcase {
+    margin-bottom: 4rem;
+  }
+
+  .system-showcase h3 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    color: #1a237e;
+    text-align: center;
+  }
+
+  .preview-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .preview-media {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .parallax-img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+  }
+
+  .spec-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .spec-bubble {
+    position: absolute;
+    background: rgba(26, 35, 126, 0.8);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .glow-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+
+  .glow-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .tech-specs {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .spec-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .spec-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: #1a237e;
+  }
+
+  .spec-info {
+    color: #333;
+  }
+
+  .spec-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .spec-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .pricing-card {
+    background: #1a237e;
+    color: white;
+  }
+
+  .price-header {
+    text-align: center;
+  }
+
+  .price-tag {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+  }
+
+  .price-note {
+    font-size: 1rem;
+    opacity: 0.7;
+  }
+
+  .feature-list {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    padding: 1rem 2rem;
+    background: #1a237e;
+    color: white;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #3949ab;
+    box-shadow: 0 5px 20px rgba(26, 35, 126, 0.3);
+  }
+
+  .btn-ghost {
+    padding: 1rem 2rem;
+    background: transparent;
+    color: #1a237e;
+    border: 1px solid #1a237e;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(26, 35, 126, 0.1);
+  }
+
+  /* Get in Touch */
+  .get-in-touch {
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  .get-in-touch h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #1a237e;
+  }
+
+  .get-in-touch p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .preview-card {
+      grid-template-columns: 1fr;
+    }
+    .components-gallery {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+    .section-lead,
+    .description p,
+    .types-of-systems li,
+    .components-spare-parts li,
+    .benefits-features li {
+      font-size: 1rem;
+    }
+    .preview-card {
+      padding: 1.5rem;
+    }
+    .spec-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .package-section {
+      padding: 4rem 0;
+    }
+    .container {
+      padding: 0 1rem;
+    }
+    .components-gallery {
+      grid-template-columns: 1fr;
+    }
+    .cta-group {
+      flex-direction: column;
+    }
+  }
+
+  /*old style code */
+
+  /* Base Styles */
+  .package-page {
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .section-nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-track {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 2rem;
+    color: var(--dark);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-item.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(26, 35, 126, 0.2);
+  }
+
+  .nav-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  /* Section Styles */
+  .package-section {
+    padding: 8rem 0;
+  }
+
+  .gradient-section {
+    background: linear-gradient(135deg, var(--light) 0%, #e8f4ff 100%);
+  }
+
+  .dark-section {
+    background: var(--dark);
+    color: white;
+  }
+
+  .section-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+  }
+
+  .section-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--primary), var(--dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dark-section .section-title {
+    background: linear-gradient(45deg, #fff, #e0e0e0);
+    -webkit-background-clip: text;
+  }
+
+  .section-lead {
+    font-size: 1.25rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-lead p{
+    color:#fff;
+  }
+
+  /* System Showcase */
+  .system-showcase {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .preview-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  .preview-media {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .parallax-img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+    transform: translateZ(0);
+  }
+
+  .glow-card {
+    position: relative;
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .glow-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .tech-specs {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .spec-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .spec-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--primary);
+  }
+
+  .pricing-card {
+    background: var(--primary);
+    color: white;
+    overflow: hidden;
+  }
+
+  .price-tag {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1rem 0;
+  }
+
+  .feature-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Interactive Elements */
+  .magnetic {
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .magnetic:hover {
+    transform: scale(1.05);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--primary);
+    color: white;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--dark);
+    box-shadow: 0 5px 20px rgba(26, 35, 126, 0.3);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .preview-card {
+      grid-template-columns: 1fr;
+    }
+
+    .nav-track {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .preview-card {
+      padding: 1.5rem;
+    }
+
+    .spec-card {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .section-nav {
+      display: none;
+    }
+
+    .package-section {
+      padding: 4rem 0;
+    }
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+.product-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    background: #f8fafc;    
+    overflow: hidden;
+}
+
+.product-image img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.03);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.product-title {
+    font-size: 1.25rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.product-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.product-cta svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.product-cta:hover {
+    color: var(--secondary);
+}
+
+.product-cta:hover svg {
+    transform: translateX(3px);
+}
+
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .filter-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 250px;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .product-image {
+        height: 200px;
+    }
+}
+
+.description p,
+.types-of-systems p,
+.components-spare-parts p,
+.why-choose-us p,
+.get-in-touch p {    
+    color:var(--primary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const navItems = document.querySelectorAll(".nav-item");
+    const sections = document.querySelectorAll(".package-section");
+    let isScrolling = false;
+    let animationFrame;
+
+    // Configure scroll settings
+    const scrollConfig = {
+        duration: 1000, // milliseconds
+        easing: t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t // easeInOutQuad
+    };
+
+    // Intersection Observer for nav activation
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !isScrolling) {
+                    navItems.forEach(item => item.classList.remove("active"));
+                    const matchingNav = Array.from(navItems).find(
+                        item => item.getAttribute("href") === `#${entry.target.id}`
+                    );
+                    if (matchingNav) matchingNav.classList.add("active");
+                }
+            });
+        },
+        { threshold: 0.4 }
+    );
+
+    sections.forEach(section => observer.observe(section));
+
+    // Enhanced smooth scroll function
+    function smoothScroll(target) {
+        const targetRect = target.getBoundingClientRect();
+        const startPosition = window.pageYOffset;
+        const targetPosition = targetRect.top + startPosition - 100; // Adjust for offset
+        const startTime = performance.now();
+        isScrolling = true;
+
+        function scrollStep(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / scrollConfig.duration, 1);
+            const easeProgress = scrollConfig.easing(progress);
+
+            window.scrollTo(0, startPosition + (targetPosition - startPosition) * easeProgress);
+
+            if (progress < 1) {
+                animationFrame = requestAnimationFrame(scrollStep);
+            } else {
+                isScrolling = false;
+                history.replaceState(null, null, `#${target.id}`);
+            }
+        }
+
+        cancelAnimationFrame(animationFrame);
+        requestAnimationFrame(scrollStep);
+    }
+
+    // Click handler with debouncing
+    document.querySelectorAll("[data-scroll]").forEach(link => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (isScrolling) return;
+            
+            const target = document.querySelector(link.getAttribute("href"));
+            if (target) {
+                smoothScroll(target);
+            }
+        });
+    });
+
+    // Keyboard accessibility
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+{% endblock content %}
